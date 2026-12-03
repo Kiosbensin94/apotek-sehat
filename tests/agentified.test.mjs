@@ -17,9 +17,9 @@ import { ScriptedModel } from "./scripted_model.mjs";
 const NETWORK_NAME = "apotek_sehat";
 const READ_ACTION = "get_pharmacy_state";
 const STOCK_ACTION = "check_stock";
-const PARTNER_ORIGIN = "http://127.0.0.1:8080";
+const PARTNER_ORIGIN = "https://klinik-sehat-qr2c.netlify.app";
 // The page's address in these tests.
-const BASE = "http://localhost:8081";
+const BASE = "https://apotek-sehat-53dg.netlify.app";
 // Most characters one model call may send: the system prompt and every tool definition.
 // The visitor pays for both on every call (references/network_design.md).
 const CALL_BUDGET = 16000;
@@ -429,7 +429,7 @@ class AgentifiedSiteTest {
     assert.equal(state.pageFacts.visit.links[0].href, "tel:+15550142000");
     assert.match(state.pageFacts.prescription.text, /cannot check a prescription or tell you which medicine to take/);
     assert.equal(state.pageFacts.partner.links[0].text, "Klinik Sehat");
-    assert.equal(state.pageFacts.partner.links[0].href, "http://127.0.0.1:8080/");
+    assert.equal(state.pageFacts.partner.links[0].href, "https://klinik-sehat-qr2c.netlify.app/");
   }
 
   /**
@@ -578,7 +578,7 @@ class AgentifiedSiteTest {
     const answer = AssistantMount.consent({
       kind: "network",
       peerLabel: "Klinik Sehat",
-      peerOrigin: "127.0.0.1:8080",
+      peerOrigin: "klinik-sehat-qr2c.netlify.app",
       requestText: "Can I book an appointment?",
     });
     assert.equal(newest.card.getAttribute("role"), "group");
@@ -610,7 +610,7 @@ class AgentifiedSiteTest {
       const answer = AssistantMount.consent({
         kind: "network",
         peerLabel: "Klinik Sehat",
-        peerOrigin: "127.0.0.1:8080",
+        peerOrigin: "klinik-sehat-qr2c.netlify.app",
         requestText: "Can I book an appointment?",
       });
       assert.equal(newest.card.getAttribute("role"), "group");
