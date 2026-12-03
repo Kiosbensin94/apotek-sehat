@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apotek Sehat — Demo Pharmacy</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <h1>Apotek Sehat</h1>
+  <p class="tagline">Your neighbourhood pharmacy — check stock and prices before you visit.</p>
+</header>
+<main>
+  <p id="demo-note" class="demo-note">Demo website with fictional data. No real medicines are sold here, and nothing on this page is medical advice.</p>
+
+  <section aria-labelledby="search-heading">
+    <h2 id="search-heading">Check medicine stock</h2>
+    <form id="search-form">
+      <label for="search-query">Medicine name</label>
+      <input id="search-query" name="query" type="search" maxlength="80" placeholder="For example: paracetamol" autocomplete="off">
+      <button type="submit">Check stock</button>
+    </form>
+    <p id="search-message" role="status"></p>
+    <ul id="search-results" class="medicine-list"></ul>
+  </section>
+
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Medicine catalog</h2>
+    <p>Demo prices in US dollars. Stock counts are demo data and do not change.</p>
+    <ul id="medicine-list" class="medicine-list"></ul>
+  </section>
+
+  <section aria-labelledby="visit-heading">
+    <h2 id="visit-heading">Visit us</h2>
+    <p id="opening-hours">Open Monday to Saturday 08:00–20:00, Sunday 09:00–13:00.</p>
+    <p id="visit-note">Visit us at 12 Green Lane, Meadow Town. Call <a href="tel:+15550142000">+1 (555) 014-2000</a> for opening hours and general questions.</p>
+    <p id="prescription-note">Some medicines need a valid prescription from a doctor. This page cannot check a prescription or tell you which medicine to take — ask your doctor or pharmacist in person.</p>
+    <p id="partner-note">Need a check-up first? Our partner clinic <a href="http://127.0.0.1:8080/">Klinik Sehat</a> offers demo appointment bookings.</p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Apotek Sehat</h2>
+    <p>I can check medicine stock and prices, and tell you which medicines need a prescription.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Apotek Sehat is a fictional demo pharmacy built for the Cognizant Open Agentic Web Challenge. All medicines, prices, stock counts and contact details are invented for the demo.</p>
+</footer>
+</body>
+</html>

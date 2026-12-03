@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "apotek_sehat",
+        "apotek_assistant"
+      ],
+      "front_man": "apotek_assistant",
+      "network": "apotek_sehat",
+      "url": "apotek_sehat"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

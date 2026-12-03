@@ -1,0 +1,77 @@
+{
+    "actions": {
+        "agentTools": [
+            "get_pharmacy_state",
+            "check_stock"
+        ],
+        "bridge": "./bridge/action-bridge.html",
+        "module": "./site-actions.js",
+        "version": 1
+    },
+    "agent_mcp": {
+        "available": false,
+        "front_man": "apotek_assistant",
+        "network": "apotek_sehat",
+        "protocol": "nsdeploy-agent-mcp/v1",
+        "reason": "This is a static bundle; a public MCP facade requires an application host."
+    },
+    "allowed_peers": [],
+    "brand": "Apotek Sehat Assistant",
+    "deployment": {
+        "browser_mock": false,
+        "direct_byok": true,
+        "direct_mcp_requires_cors": true,
+        "mode": "static",
+        "public_mcp_facade": false,
+        "self_contained_runtime": true
+    },
+    "linking": {
+        "exports": [
+            {
+                "aliases": [
+                    "apotek_sehat",
+                    "apotek_assistant"
+                ],
+                "front_man": "apotek_assistant",
+                "network": "apotek_sehat",
+                "url": "apotek_sehat"
+            }
+        ],
+        "imports": [],
+        "link_updates": {
+            "mode": "browser-local"
+        },
+        "protocol": "nsdeploy-link/v1"
+    },
+    "llm_router": {
+        "base_url": "https://api.otari.ai/api/v1",
+        "byok_router": "https://api.otari.ai/api/v1",
+        "mock": false
+    },
+    "networks": [
+        {
+            "description": "Ask Apotek Sehat about medicine stock, prices and prescriptions.",
+            "front_man": "apotek_assistant",
+            "hocon": "./apotek_sehat.network.json",
+            "name": "apotek_sehat",
+            "sample_queries": [
+                "Do you have paracetamol in stock?",
+                "How much is vitamin C, and is it available?",
+                "Which medicines need a prescription?",
+                "What allergy medicines do you have?",
+                "Can you tell me which medicine I should take for a fever?"
+            ],
+            "tags": [
+                "agentified-website"
+            ]
+        }
+    ],
+    "peer_policy": {
+        "deny_origins": [],
+        "mode": "closed",
+        "note": "Local agents and page-local actions only."
+    },
+    "theme": {
+        "primary": "#15803d"
+    }
+}
