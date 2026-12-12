@@ -6,6 +6,25 @@ advice. The assistant answers questions about medicine stock, prices and which
 medicines need a prescription. It cannot give medical advice, a diagnosis, a
 dosage or a treatment recommendation, or say which medicine a visitor should take.
 
+**Live site:** https://apotek-sehat-53dg.netlify.app/
+**Partner clinic (live):** https://klinik-sehat-qr2c.netlify.app/
+**Demo video:** https://youtube.com/shorts/oBGp0nVLnRw
+**Devpost entry:** https://devpost.com/software/klinik-sehat-apotek-sehat
+
+## Try it as a judge (2 minutes)
+
+1. Open the live site above. The stock search and catalog work with no key.
+2. To talk to the assistant, expand **⚙ AI model settings** and connect your
+   own Otari or OpenRouter key, then select **Save and start**. The default
+   model is `moonshotai/kimi-k3`. Ask: **"Do you have paracetamol in stock?"**
+3. To see the cross-site call, also connect your key on the partner clinic
+   (https://klinik-sehat-qr2c.netlify.app/) — each site keeps its own key per
+   origin, so both sites need a key in the same browser. Then ask the clinic:
+   **"Is paracetamol in stock at the pharmacy?"** A consent card naming
+   **Apotek Sehat** appears there; after **Allow**, this pharmacy's agent
+   answers from its own live stock. The clinic also makes a second call after
+   a booking, checking a medicine the visitor names for pickup after the visit.
+
 ## Run it locally
 
 From the `agentic-web` repository root (the spec repo the skill lives in):
@@ -33,6 +52,7 @@ A hosted site keeps the key in that site's own browser storage only.
 
 ## Network URL
 
+Live: https://apotek-sehat-53dg.netlify.app/apotek_sehat.network.json
 Local: http://localhost:8081/apotek_sehat.network.json
 
 Other agent sites that call this site get no site tools, so their assistant
